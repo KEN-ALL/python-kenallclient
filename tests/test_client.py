@@ -22,7 +22,7 @@ def test_it():
 
 
 @pytest.mark.parametrize(
-    "api_url,expected",
+    ("api_url", "expected"),
     [
         pytest.param(None, "https://api.kenall.jp"),
         pytest.param("https://kenall.example.com", "https://kenall.example.com"),
@@ -35,12 +35,20 @@ def test_api_url(api_url, expected):
     assert target.api_url == expected
 
 
-def test_create_request():
+@pytest.mark.parametrize(
+    ("in_", "expected"),
+    [
+        ("9999999", "https://api.kenall.jp/v1/postalcode/9999999"),
+        ("999-9999", "https://api.kenall.jp/v1/postalcode/9999999"),
+        ("https://example.com", "https://api.kenall.jp/v1/postalcode/https%3A%2F%2Fexample.com"),
+    ],
+)
+def test_create_request(in_, expected):
     from kenallclient.client import KenAllClient
 
     target = KenAllClient("testing-api-key")
-    result = target.create_request("9999999")
-    assert result.full_url == "https://api.kenall.jp/v1/postalcode/9999999"
+    result = target.create_request(in_)
+    assert result.full_url == expected
     assert result.headers == {"Authorization": "Token testing-api-key"}
 
 
