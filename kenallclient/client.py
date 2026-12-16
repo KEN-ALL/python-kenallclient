@@ -728,7 +728,8 @@ class KenAllClient:
     ) -> urllib.request.Request:
         """Create request for postal code lookup"""
         url = urllib.parse.urljoin(
-            f"{self.api_url}/v1/postalcode/", normalize_postal_code(postal_code)
+            f"{self.api_url}/v1/postalcode/",
+            urllib.parse.quote(normalize_postal_code(postal_code), safe=""),
         )
         if version is not None:
             url = f"{url}?{urllib.parse.urlencode([('version', version)])}"
