@@ -40,7 +40,10 @@ def test_api_url(api_url, expected):
     [
         ("9999999", "https://api.kenall.jp/v1/postalcode/9999999"),
         ("999-9999", "https://api.kenall.jp/v1/postalcode/9999999"),
-        ("https://example.com", "https://api.kenall.jp/v1/postalcode/https%3A%2F%2Fexample.com"),
+        (
+            "https://example.com",
+            "https://api.kenall.jp/v1/postalcode/https%3A%2F%2Fexample.com",
+        ),
     ],
 )
 def test_create_request(in_, expected):
